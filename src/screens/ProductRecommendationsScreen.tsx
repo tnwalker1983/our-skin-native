@@ -37,7 +37,8 @@ const ProductRecommendationsScreen = () => {
         return;
       }
 
-      const searchPromises = queries.map((q) => searchProducts(q));
+      if (queries && queries.length > 0) {
+        const searchPromises = queries.map((q) => searchProducts(q));
       const responses = await Promise.all(searchPromises);
 
       const allProducts = responses.flat();
@@ -56,7 +57,9 @@ const ProductRecommendationsScreen = () => {
     setLoading(true);
     setError(null);
     try {
-      const response = await searchProducts(query);
+     if (query && query.trim() !== '') {
+       const response = await searchProducts(query);
+    }
       setResults(response);
     } catch (e: any) {
       setError(e.message);
